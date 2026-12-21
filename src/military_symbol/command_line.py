@@ -12,7 +12,7 @@ from template import Template
 # from symbol_template import SymbolTemplateSet
 from symbol_cache import SymbolCache
 
-VERSION = "2.0.11"
+VERSION = "2.1.0"
 STYLE_CHOICES = ['light', 'medium', 'dark', 'unfilled']
 
 # Load the symbol schema from its default location; don't
@@ -349,7 +349,6 @@ def command_line_main():
         limit_to_symbol_sets.append(limit)
     if len(limit_to_symbol_sets) < 1:
         limit_to_symbol_sets = None
-
 
     fields = {}
     if arguments.fields is not None:

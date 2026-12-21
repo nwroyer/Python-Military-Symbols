@@ -1,14 +1,14 @@
 {
 	"contexts": {
 		"0": {"names": ["reality"]},
-		"1": {"names": ["exercise"]},
-		"2": {"names": ["simulation"]},
+		"1": {"names": ["exercise"], "text symbol": "X"},
+		"2": {"names": ["simulation"], "text symbol": "S"},
 		"3": {"names": ["restricted target - reality"], "base context": "0"},
 		"4": {"names": ["no-strike entity - reality"], "base context": "0"},
-		"5": {"names": ["restricted target - exercise"], "base context": "1"},
-		"6": {"names": ["no-strike entity - exercise"], "base context": "1"},
-		"7": {"names": ["restricted target - simulation"], "base context": "2"},
-		"8": {"names": ["no-strike entity - simulation"], "base context": "2"}
+		"5": {"names": ["restricted target - exercise"], "base context": "1", "text symbol": "(X)"},
+		"6": {"names": ["no-strike entity - exercise"], "base context": "1", "text symbol": "(X)"},
+		"7": {"names": ["restricted target - simulation"], "base context": "2", "text symbol": "(S)"},
+		"8": {"names": ["no-strike entity - simulation"], "base context": "2", "text symbol": "(S)"}
 	},
 
 	"color modes": ["light", "medium", "dark", "unfilled"],

@@ -155,6 +155,9 @@ class Symbol():
 		dimension = self.symbol_set.dimension
 		ret = {}
 
+		if self.context is not None and len(self.context.text_symbol) > 0:
+			ret['R0'] = self.context.text_symbol
+
 		for field_name, field_value in self.fields.items():
 			if field_name.upper() not in dimension.fields:
 				print(f'Symbol set "{self.symbol_set.names[0]}" has no field "{field_name.upper()}"', file=sys.stderr)
@@ -172,7 +175,7 @@ class Symbol():
 
 		return {positioning: ' / '.join(values) for positioning, values in ret.items()}
 
-		# Parse the symbol set's 
+		 
 
 	def get_svg(self, output_style=OutputStyle(), strict_fields:bool=False) -> str:
 		if not self.is_valid():
@@ -291,6 +294,8 @@ class Symbol():
 
 		# Add fields
 		drawable_fields = self.get_drawable_fields(strict_fields=strict_fields)
+		field_overrides_icon = False
+
 		#print(drawable_fields)
 		for positioning, content in drawable_fields.items():
 			position_side = positioning[0]
@@ -315,7 +320,13 @@ class Symbol():
 
 			text_width = approximate_text_width(content, text_height)
 
-			if position_side == 'T':
+			if position_side == 'C':
+				halign = 'middle',
+				valign = 'middle'
+				base_pos = (100, 100)
+				field_overrides_icon = True
+				bbox = BBox(base_pos[0] - text_width / 2, base_pos[1] - text_height / 2, base_pos[0] + text_width / 2, base_pos[1] + text_height / 2)
+			elif position_side == 'T':
 				amp_frame = BBox.merge_all([frame_bbox, amplifier_bbox])
 				base_pos = (100, amp_frame.y_min - text_offset + (-text_height * position_order) - (text_height * 0.5))
 				halign = 'middle'
@@ -352,7 +363,7 @@ class Symbol():
 
 		# Handle entities and modifiers
 		for entmod in [self.entity, self.modifier_1, self.modifier_2]:
-			if not entmod:
+			if not entmod or field_overrides_icon:
 				continue
 			icon_to_use = entmod.alt_icon if output_style.use_alternate_icons and entmod.alt_icon else entmod.icon
 			#print(f'{type(entmod).__name__} {entmod.names[0]}: {entmod.icon}')

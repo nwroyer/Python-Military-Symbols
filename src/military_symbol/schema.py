@@ -33,6 +33,7 @@ class Context:
 		self.base_context:str = "" # The base context this belongs to (reality, exercise, or simulation)
 		self.match_name:bool = True
 		self.dashed:bool = False
+		self.text_symbol:str = ''
 
 	def __repr__(self):
 		return f"Context {self.id_code} [{self.base_context}]: (" + ', '.join([f'\"{f}\"' for f in self.names]) + ")"
@@ -50,6 +51,7 @@ class Context:
 		context.id_code = id_code
 		context.names = json['names']
 		context.base_context = json.get('base context', id_code)
+		context.text_symbol = json.get('text symbol', '')
 		return context
 
 

@@ -36,12 +36,15 @@ if __name__ == '__main__':
         ("Suspected CBRN section", 'light', {}),
         ('hostile TOS-1 battery', 'unfilled', {}),
         ('friendly amphibious HIMARS battery', 'light', {'T': 1, 'M': 12}),
-        ('friendly amphibious HIMARS battery', 'medium', {})
+        ('friendly amphibious HIMARS battery', 'medium', {}),
+        ('13131001151303000000000000000', 'light', {}),
+        ('13231001151303000000000000000', 'light', {}),
+        ('13231001151303000000000000000', 'light', {'AA': "MIG"})
     ]
 
     for example_name, example_style, fields in examples:
         example_symbol, svg_string = military_symbol.get_symbol_and_svg_string(example_name, 
-                                                                               is_sidc=False,
+                                                                               is_sidc=not (' ' in example_name),
                                                                                style=example_style,
                                                                                padding=4,
                                                                                use_variants=True,
