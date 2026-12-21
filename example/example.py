@@ -31,6 +31,7 @@ if __name__ == '__main__':
         ('hostile armor company', 'light', {'T': 'Armor Company', 'M': "Armor Battalion", "J": "C1", "F": "(+)", "G": "Example", "H": "Test", 'AO': "1223"}),
         ("Dummy damaged neutral hospital", 'medium', {}),
         ("Friendly fighter", 'dark', {}),
+        ('Dummy friendly artillery', 'light', {}),
         ("Destroyed neutral artillery task force headquarters", 'unfilled', {}),
         ("Suspected CBRN section", 'light', {}),
         ('hostile TOS-1 battery', 'unfilled', {}),

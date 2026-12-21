@@ -255,7 +255,7 @@ class Symbol():
 			height = round(half_width * math.tan(math.pi / 4), 6)
 			origin = (frame_bbox.x_min, amplifier_bbox.y_min - 3 if has_amps else frame_bbox.y_min - 3)
 			cmd = drawing_items.SymbolElement.Path(d=f"M {origin[0]},{origin[1]} l {half_width},-{height} L {frame_bbox.x_max},{origin[1]}", 
-				bbox=BBox(x_min=origin[0], y_min=origin[1] - height, x_max = origin[1] + (2*half_width), y_max = origin[1]),
+				bbox=BBox(x_min=origin[0], y_min=origin[1] - height, x_max = origin[1] + (1*half_width), y_max = origin[1]),
 				stroke_dashed=True)
 
 			frame_commands += [cmd]
