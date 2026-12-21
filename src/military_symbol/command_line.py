@@ -12,7 +12,7 @@ from template import Template
 # from symbol_template import SymbolTemplateSet
 from symbol_cache import SymbolCache
 
-VERSION = "2.0.10"
+VERSION = "2.0.11"
 STYLE_CHOICES = ['light', 'medium', 'dark', 'unfilled']
 
 # Load the symbol schema from its default location; don't
@@ -352,8 +352,9 @@ def command_line_main():
 
 
     fields = {}
-    for field_code, field_value in arguments.fields:
-        fields[field_code.strip().upper()] = field_value
+    if arguments.fields is not None:
+        for field_code, field_value in arguments.fields.items():
+            fields[field_code.strip().upper()] = field_value
 
     # Loop through remaining inputs and process them
     for input_arg in arguments.inputs:
