@@ -77,7 +77,7 @@ class Symbol():
 	def get_name(self) -> str:
 		return self.__repr__()
 
-	def with_fields(self, fields:dict, strict_fields:bool = False) -> Symbol:
+	def with_fields(self, fields:dict, strict_fields:bool = False):
 		ret = copy.copy(self)
 		ret.fields = fields
 		return ret
